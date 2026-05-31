@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Маргарита Кирилова | Портфолио</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Благородная бордовая гамма */
+        :root {
+            --deep-burgundy: #3D1A24;
+            --rich-burgundy: #5E2A36;
+            --soft-burgundy: #7A3E4C;
+            --dusty-rose: #9B5E6B;
+            --pale-rose: #C89AA6;
+            --light-cream: #F9F2F0;
+            --border-burgundy: #8A4D5A;
+            --card-bg: rgba(255, 250, 245, 0.96);
+            --shadow-burgundy: rgba(93, 42, 54, 0.25);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', 'Roboto', 'Georgia', serif;
+            background: linear-gradient(145deg, #2E121B 0%, #441E2A 100%);
+            color: #2C1A20;
+            min-height: 100vh;
+            line-height: 1.5;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(156, 94, 107, 0.08) 1.5px, transparent 1.5px);
+            background-size: 32px 32px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header, .info-container, .main-buttons, .section, footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            background: linear-gradient(112deg, #2D131C 0%, #4D2432 100%);
+            padding: 48px 20px 42px;
+            text-align: center;
+            border-bottom: 3px solid var(--dusty-rose);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+            transition: all 0.25s;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .profile-photo-container {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #C28697, #9E5F6E);
+            padding: 4px;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-photo-container:hover {
+            transform: scale(1.02);
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #F4DDD4;
+            background: #2f1720;
+        }
+
+        .main-title {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #F9E6E0;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(to right, #F6E2DA, #F3D6CF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .info-container {
+            background: rgba(31, 14, 19, 0.75);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            margin: 28px auto;
+            max-width: 680px;
+            padding: 18px 24px;
+            border: 1px solid rgba(190, 120, 135, 0.45);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-grid {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .info-item {
+            background: #2E1922b3;
+            padding: 6px 24px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            color: #F2DFD9;
+            font-weight: 500;
+            backdrop-filter: blur(2px);
+        }
+
+        .specialty {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #EECFBD;
+            letter-spacing: 0.5px;
+        }
+
+        .main-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin: 20px 15px 35px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            background: #5D2C3A;
+            border: none;
+            padding: 11px 28px;
+            border-radius: 44px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #FCF1EA;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .button i {
+            font-size: 1.1rem;
+        }
+
+        .button:hover {
+            background: #7A3F4E;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .button.active {
+            background: #9C5F6E;
+            color: white;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2), 0 6px 12px rgba(0, 0, 0, 0.2);
+            transform: translateY(1px);
+        }
+
+        .section {
+            display: none;
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 15px 24px 45px;
+            background: rgba(255, 248, 242, 0.92);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(156, 85, 103, 0.5);
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeInUp 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #4C2633;
+            font-weight: 600;
+            border-bottom: 2px solid #BA8A98;
+            display: inline-block;
+            width: auto;
+            padding-bottom: 8px;
+        }
+
+        h2 i {
+            margin-right: 10px;
+            color: #8C4E5E;
+        }
+
+        .year-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0 35px;
+            flex-wrap: wrap;
+        }
+
+        .year-button {
+            background: #E9D7D2;
+            border: none;
+            padding: 7px 26px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #5B2C39;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .year-button.active {
+            background: #8F4F60;
+            color: #FFF4EF;
+            box-shadow: 0 5px 12px rgba(95, 45, 57, 0.4);
+        }
+
+        .year-button:hover {
+            background: #B27B8A;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .certificates, .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+            padding: 10px;
+        }
+
+        .certificate {
+            width: 200px;
+            height: 270px;
+            background: #F2E5E0;
+            border-radius: 20px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 12px 22px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            border: 2px solid #DAB0BB;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            font-weight: 600;
+            color: #2F1922;
+            text-shadow: 0 1px 2px rgba(255, 240, 230, 0.8);
+            text-decoration: none;
+            font-size: 0.85rem;
+            padding-bottom: 12px;
+            position: relative;
+        }
+
+        .certificate::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(80, 35, 45, 0.6), transparent 60%);
+            border-radius: 18px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .certificate:hover::before {
+            opacity: 1;
+        }
+
+        .certificate:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+            border-color: #B8798B;
+        }
+
+        .certificate.horizontal {
+            width: 280px;
+            height: 200px;
+        }
+
+        .coming-soon {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 245, 240, 0.7);
+            border-radius: 36px;
+            margin: 20px auto;
+            max-width: 500px;
+            backdrop-filter: blur(4px);
+            border: 1px solid #D0A2B0;
+        }
+
+        .coming-soon i {
+            font-size: 3.5rem;
+            color: #9C5F6E;
+            margin-bottom: 15px;
+        }
+
+        .coming-soon h4 {
+            font-size: 1.9rem;
+            color: #552A36;
+            font-weight: 500;
+        }
+
+        .coming-soon p {
+            font-size: 1.1rem;
+            color: #6D3E4B;
+            margin-top: 10px;
+        }
+
+        .gallery img {
+            width: 210px;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 24px;
+            border: 2px solid #CA9FAB;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            background: #FFF2EA;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03) translateY(-4px);
+            box-shadow: 0 18px 28px rgba(98, 42, 54, 0.25);
+            border-color: #A5697A;
+        }
+
+        .contacts-container {
+            background: #FEF5F0;
+            border-radius: 40px;
+            padding: 30px;
+            max-width: 650px;
+            margin: 30px auto;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid #DAB6C1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: white;
+            margin: 18px 0;
+            padding: 12px 20px;
+            border-radius: 70px;
+            transition: all 0.2s;
+            border-left: 7px solid #A15F70;
+        }
+
+        .contact-item:hover {
+            transform: translateX(12px);
+            background: #FFFBF8;
+            border-left-color: #CD8FA0;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: #7E4454;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            transition: 0.2s;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: #A7677A;
+        }
+
+        a {
+            color: #A34F64;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #C97A90;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 25px;
+            border-top: 1px solid rgba(200, 150, 160, 0.5);
+            color: #F4DFD7;
+            font-size: 0.9rem;
+        }
+
+        .back-to-top {
+            background: #633B47;
+            padding: 7px 30px;
+            border-radius: 40px;
+            color: #FCEBE4;
+            display: inline-block;
+            transition: 0.2s;
+            margin-bottom: 15px;
+        }
+
+        .back-to-top:hover {
+            background: #8E5668;
+            transform: translateY(-2px);
+        }
+
+        h3 {
+            text-align: center;
+            font-size: 1.6rem;
+            margin: 15px 0;
+            color: #5D2E3C;
+            font-weight: 500;
+        }
+
+        .year-content {
+            display: none;
+        }
+
+        .year-content.active {
+            display: block;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        @media (max-width: 700px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .main-title {
+                font-size: 1.5rem;
+            }
+            .certificate {
+                width: 160px;
+                height: 220px;
+            }
+            .certificate.horizontal {
+                width: 230px;
+                height: 160px;
+            }
+            .gallery img {
+                width: 150px;
+                height: 150px;
+            }
+            .button {
+                padding: 8px 20px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header id="top">
+        <div class="header-content">
+            <div class="profile-photo-container">
+                <img src="foto.jpg" alt="Фото Маргариты" class="profile-photo" onerror="this.src='https://via.placeholder.com/135x135?text=MK';">
+            </div>
+            <div class="title-container">
+                <div class="main-title">Кирилова Маргарита Алексеевна</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="info-container">
+        <div class="info-grid">
+            <div class="info-item"><i class="fas fa-users"></i> Группа 334</div>
+            <div class="info-item"><i class="fas fa-graduation-cap"></i> Курс III</div>
+        </div>
+        <div class="specialty">
+            <i class="fas fa-code"></i> Информационные системы и программирование
+        </div>
+    </div>
+
+    <div class="main-buttons">
+        <button class="button active" onclick="showMainSection('certificates')"><i class="fas fa-certificate"></i> Сертификаты</button>
+        <button class="button" onclick="showMainSection('events')"><i class="fas fa-calendar-alt"></i> Мероприятия</button>
+        <button class="button" onclick="showMainSection('contacts')"><i class="fas fa-address-book"></i> Контакты</button>
+    </div>
+
+    <!-- Сертификаты -->
+    <div id="certificates" class="section active">
+        <h2><i class="fas fa-award"></i> Сертификаты</h2>
+        <div class="year-buttons">
+            <button class="year-button active" onclick="showYear('certificates', 'year1')"><i class="fas fa-graduation-cap"></i> 1 курс</button>
+            <button class="year-button" onclick="showYear('certificates', 'year2')"><i class="fas fa-graduation-cap"></i> 2 курс</button>
+            <button class="year-button" onclick="showYear('certificates', 'year3')"><i class="fas fa-graduation-cap"></i> 3 курс</button>
+            <button class="year-button" onclick="showYear('certificates', 'year4')"><i class="fas fa-graduation-cap"></i> 4 курс</button>
+        </div>
+
+        <div id="certificates-year1" class="year-content active">
+            <h3>1 курс</h3>
+            <div class="certificates">
+                <a class="certificate" href="certificate12.jpg" target="_blank" style="background-image: url('certificate12.jpg');">Основы программирования</a>
+                <a class="certificate horizontal" href="certificate15.jpg" target="_blank" style="background-image: url('certificate15.jpg');">Введение в ИТ</a>
+                <a class="certificate horizontal" href="certificate14.jpg" target="_blank" style="background-image: url('certificate14.jpg');">Web-технологии</a>
+                <a class="certificate" href="certificate13.jpg" target="_blank" style="background-image: url('certificate13.jpg');">Алгоритмы</a>
+                <a class="certificate horizontal" href="certificate16.jpg" target="_blank" style="background-image: url('certificate16.jpg');">Академическая грамотность</a>
+            </div>
+        </div>
+
+        <div id="certificates-year2" class="year-content">
+            <h3>2 курс</h3>
+            <div class="certificates">
+                <a class="certificate" href="certificate1.jpg" style="background-image: url('certificate1.jpg');">Базы данных SQL</a>
+                <a class="certificate horizontal" href="certificate2.jpg" style="background-image: url('certificate2.jpg');">ООП</a>
+                <a class="certificate horizontal" href="certificate3.jpg" style="background-image: url('certificate3.jpg');">Java Core</a>
+                <a class="certificate" href="certificate4.jpg" style="background-image: url('certificate4.jpg');">Git & GitHub</a>
+                <a class="certificate" href="certificate5.jpg" style="background-image: url('certificate5.jpg');">Веб-дизайн</a>
+                <a class="certificate horizontal" href="certificate6.jpg" style="background-image: url('certificate6.jpg');">JavaScript</a>
+                <a class="certificate horizontal" href="certificate7.jpg" style="background-image: url('certificate7.jpg');">Английский для IT</a>
+                <a class="certificate" href="certificate8.jpg" style="background-image: url('certificate8.jpg');">Кибербезопасность</a>
+                <a class="certificate" href="certificate9.png" style="background-image: url('certificate9.png');">Облачные сервисы</a>
+                <a class="certificate" href="certificate10.jpg" style="background-image: url('certificate10.jpg');">Лидерство</a>
+                <a class="certificate" href="certificate11.jpg" style="background-image: url('certificate11.jpg');">Data Science</a>
+            </div>
+        </div>
+
+        <div id="certificates-year3" class="year-content">
+            <h3>3 курс</h3>
+            <div class="certificates">
+                <a class="certificate" href="certificate17.jpg" style="background-image: url('certificate17.jpg');">Проектирование ИС</a>
+                <a class="certificate horizontal" href="certificate18.jpg" style="background-image: url('certificate18.jpg');">Микросервисы</a>
+                <a class="certificate" href="certificate19.jpg" style="background-image: url('certificate19.jpg');">DevOps</a>
+                <a class="certificate horizontal" href="certificate20.jpg" style="background-image: url('certificate20.jpg');">UX/UI дизайн</a>
+                <a class="certificate" href="certificate21.jpg" style="background-image: url('certificate21.jpg');">Управление проектами</a>
+            </div>
+        </div>
+
+        <div id="certificates-year4" class="year-content">
+            <h3>4 курс</h3>
+            <div class="coming-soon">
+                <i class="fas fa-hourglass-half"></i>
+                <h4>✨ Очень скоро ✨</h4>
+                <p>Новые сертификаты и достижения пополнят портфолио!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Мероприятия -->
+    <div id="events" class="section">
+        <h2><i class="fas fa-images"></i> Мероприятия</h2>
+        <div class="year-buttons">
+            <button class="year-button active" onclick="showYear('events', 'year1')"><i class="fas fa-graduation-cap"></i> 1 курс</button>
+            <button class="year-button" onclick="showYear('events', 'year2')"><i class="fas fa-graduation-cap"></i> 2 курс</button>
+            <button class="year-button" onclick="showYear('events', 'year3')"><i class="fas fa-graduation-cap"></i> 3 курс</button>
+            <button class="year-button" onclick="showYear('events', 'year4')"><i class="fas fa-graduation-cap"></i> 4 курс</button>
+        </div>
+
+        <div id="events-year1" class="year-content active">
+            <h3>1 курс</h3>
+            <div class="gallery">
+                <img src="foto7.jpg" alt="Мероприятие" onerror="this.src='https://picsum.photos/id/101/220/220'">
+                <img src="foto8.jpg" alt="Мероприятие" onerror="this.src='https://picsum.photos/id/104/220/220'">
+                <img src="foto9.jpg" alt="Мероприятие" onerror="this.src='https://picsum.photos/id/107/220/220'">
+            </div>
+        </div>
+
+        <div id="events-year2" class="year-content">
+            <h3>2 курс</h3>
+            <div class="gallery">
+                <img src="foto1.jpg" onerror="this.src='https://picsum.photos/id/133/220/220'">
+                <img src="foto2.jpg" onerror="this.src='https://picsum.photos/id/141/220/220'">
+                <img src="foto3.jpg" onerror="this.src='https://picsum.photos/id/155/220/220'">
+                <img src="foto4.jpg" onerror="this.src='https://picsum.photos/id/166/220/220'">
+                <img src="foto5.jpg" onerror="this.src='https://picsum.photos/id/177/220/220'">
+                <img src="foto6.jpg" onerror="this.src='https://picsum.photos/id/186/220/220'">
+            </div>
+        </div>
+
+        <div id="events-year3" class="year-content">
+            <h3>3 курс</h3>
+            <div class="gallery">
+                <img src="foto12.jpg" onerror="this.src='https://picsum.photos/id/29/220/220'">
+                <img src="foto13.jpg" onerror="this.src='https://picsum.photos/id/39/220/220'">
+                <img src="foto14.jpg" onerror="this.src='https://picsum.photos/id/48/220/220'">
+                <img src="foto15.jpg" onerror="this.src='https://picsum.photos/id/59/220/220'">
+                <img src="foto16.jpg" onerror="this.src='https://picsum.photos/id/68/220/220'">
+            </div>
+        </div>
+
+        <div id="events-year4" class="year-content">
+            <h3>4 курс</h3>
+            <div class="coming-soon">
+                <i class="fas fa-calendar-plus"></i>
+                <h4>🌟 Скоро будут события 🌟</h4>
+                <p>Активности, конференции и яркие моменты скоро появятся!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контакты -->
+    <div id="contacts" class="section">
+        <h2><i class="fas fa-id-card"></i> Контакты</h2>
+        <div class="contacts-container">
+            <div class="contacts">
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                    <div class="contact-text"><strong>Телефон</strong><br>+7 (914) 569-89-44</div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div class="contact-text"><strong>Email</strong><br><a href="mailto:ritokirilova@yandex.ru">ritokirilova@yandex.ru</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-telegram"></i></div>
+                    <div class="contact-text"><strong>Telegram</strong><br><a href="https://t.me/margooyyyyy">@margooyyyyy</a></div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-vk"></i></div>
+                    <div class="contact-text"><strong>ВКонтакте</strong><br><a href="https://vk.com/margooyy">vk.com/margooyy</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <a href="#top" class="back-to-top"><i class="fas fa-arrow-up"></i> Наверх</a>
+        <p style="margin: 12px 0 5px;">© 2025 Кирилова Маргарита Алексеевна</p>
+        <p>Группа 334 · III курс · Информационные системы и программирование</p>
+    </footer>
+
+    <script>
+        function showMainSection(sectionId) {
+            document.querySelectorAll('.section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            
+            document.querySelectorAll('.main-buttons .button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+        
+        function showYear(section, year) {
+            // Скрываем все блоки годов в этой секции
+            const yearContents = document.querySelectorAll(`#${section} .year-content`);
+            yearContents.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Показываем выбранный год
+            const targetId = `${section}-${year}`;
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                targetElement.classList.add('active');
+            }
+            
+            // Обновляем активные кнопки годов
+            const yearButtons = document.querySelectorAll(`#${section} .year-button`);
+            yearButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 45) {
+                    header.style.padding = '28px 20px 28px';
+                    header.style.transition = 'padding 0.25s ease';
+                } else {
+                    header.style.padding = '48px 20px 42px';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
